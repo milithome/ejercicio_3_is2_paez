@@ -22,15 +22,18 @@ describe 'JobOffersController' do
   end
 
   describe 'post :apply, with: :offer_id' do
-    let(:job_offer) do
+    let(:job_offer_repository) { JobOfferRepository.new }
+    let(:job_application_repository) { JobApplicationRepository.new }
+    let!(:job_offer) do
       offer = JobOffer.new(
         title: 'Programmer vacancy',
         location: 'Remote',
         description: 'Great opportunity',
         is_active: true,
-        user_id: 1
+        user_id: current_user.id
       )
-      JobOfferRepository.new.save(offer)
+      job_offer_repository.save(offer)
+      offer
     end
 
     context 'when given valid form data' do
@@ -46,16 +49,23 @@ describe 'JobOffersController' do
       end
 
       xit 'creates JobApplication with all the forms data', :aggregate_failures do
-        job_application = JobApplicationsRepository.find_by_email('juan.perez@example.com')
-        expect(job_application.first_name).to eq('Juan')
-        expect(job_application.last_name).to eq('Perez')
-        expect(job_application.applicant_email).to eq('juan.perez@example.com')
-        expect(job_application.date_of_birth).to eq(Date.parse('1990-05-20'))
+        expect {
+          post "/job_offers/apply/#{job_offer.id}", valid_params
+        }.to change { job_application_repository.find_by_email('juan.perez@example.com') }.from(nil)
+
+        ja = job_application_repository.find_by_email('juan.perez@example.com')
+        expect(ja).not_to be_nil
+        expect(ja.first_name).to eq('Juan')
+        expect(ja.last_name).to eq('Perez')
+        expect(ja.applicant_email).to eq('juan.perez@example.com')
+        expect(ja.date_of_birth).to eq(Date.parse('1990-05-20'))
       end
 
       xit 'the JobOffer contains the new application' do
-        job_application = JobApplicationsRepository.find_by_email('juan.perez@example.com')
-        expect(:job_offer.contains(job_application)).to eq(true)
+        post "/job_offers/apply/#{job_offer.id}", valid_params
+
+        job_application = job_application_repository.find_by_email('juan.perez@example.com')
+        expect(job_offer.contains_application?(job_application)).to be true
       end
     end
   end
