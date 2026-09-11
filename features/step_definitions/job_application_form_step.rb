@@ -26,3 +26,25 @@ Then('I should be able to submit my application to the job offer {string}') do |
   expect(application.applicant_email).to eq('thevia@fi.uba.ar')
   expect(application.date_of_birth).to eq(Date.new(2003, 9, 27))
 end
+
+Given('I have already submitted my application for this job offer') do
+  job_offer = JobOfferRepository.new.search_by_title('Web Programmer').first
+  application = JobApplication.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', Date.new(2003, 9, 27), job_offer)
+  JobApplicationRepository.new.save(application)
+  application.process
+end
+
+When('I try to submit a new application using the same email') do
+  click_link 'Apply'
+
+  fill_in('job_application_form[first_name]', with: 'Tomas')
+  fill_in('job_application_form[last_name]', with: 'Hevia')
+  fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
+  fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
+
+  click_button('Apply')
+end
+
+Then('I should see an error message indicating that I have already applied to this job offer') do
+  expect(page).to have_content('You have already applied to this job offer.')
+end
