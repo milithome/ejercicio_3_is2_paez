@@ -3,8 +3,8 @@ class JobApplication
 
   attr_accessor :id, :first_name, :last_name, :applicant_email, :date_of_birth, :job_offer, :updated_on, :created_on
 
-  validates :first_name, presence: { message: 'You must enter a first name' }
-  validates :last_name, presence: { message: 'You must enter a last name' }
+  validates :first_name, presence: { message: "can't be blank" }
+  validates :last_name, presence: { message: "can't be blank" }
   validates :applicant_email, presence: { message: "can't be blank" }
   validates :job_offer, presence: true
 

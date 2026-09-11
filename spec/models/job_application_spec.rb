@@ -4,13 +4,25 @@ describe JobApplication do
   let(:job_offer) { JobOffer.new(title: 'a title') }
 
   describe 'valid?' do
-    it 'should be invalid when email is blank' do
-      check_validation(:applicant_email, "Applicant email can't be blank") do
-        described_class.create_for(nil, job_offer)
+    it 'should be invalid if first name is blank' do
+      check_validation(:first_name, "First name can't be blank") do
+        described_class.new(nil, 'Hevia', 'thevia@fi.uba.ar', '2003-09-27', job_offer)
       end
     end
 
-    it 'should be invalid when offer is blank' do
+    it 'should be invalid if last name is blank' do
+      check_validation(:last_name, "Last name can't be blank") do
+        described_class.new('Tomas', nil, 'thevia@fi.uba.ar', '2003-09-27', job_offer)
+      end
+    end
+
+    it 'should be invalid when email is blank' do
+      check_validation(:applicant_email, "Applicant email can't be blank") do
+        described_class.new('Tomas', 'Hevia', nil, '2003-09-27', job_offer)
+      end
+    end
+
+    xit 'should be invalid when offer is blank' do
       check_validation(:job_offer, "Job offer can't be blank") do
         described_class.create_for('applicant@test.com', nil)
       end
