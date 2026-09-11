@@ -24,4 +24,9 @@ describe JobApplicationRepository do
     expect(job_application.applicant_email).to eq('thevia@fi.uba.ar')
     expect(job_application.job_offer.id).to eq(offer.id)
   end
+
+  it 'returns nil when no application exists for that email and offer' do
+    found = repository.find_by_email_and_job_offer('nobody@test.com', offer)
+    expect(found).to be_nil
+  end
 end

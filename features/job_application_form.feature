@@ -56,7 +56,7 @@ Feature: Job Application Form
             Then I should see an error message indicating that the date of birth is invalid
 
     Rule: The same applicant cannot apply to the same job offer more than once
-        @wip
+        
         Scenario: An applicant attempts to apply to the same job offer more than once
             Given I have already submitted my application for this job offer
             When I try to submit a new application using the same email

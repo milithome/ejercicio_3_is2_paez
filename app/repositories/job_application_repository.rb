@@ -4,7 +4,7 @@ class JobApplicationRepository < BaseRepository
 
   def find_by_email_and_job_offer(email, job_offer)
     row = dataset.first(applicant_email: email, job_offer_id: job_offer.id)
-    load_object(row) if row
+    row ? load_object(row) : nil
   end
 
   protected
