@@ -44,6 +44,7 @@ JobVacancy::App.controllers :job_offers do
     applicant_email = params[:job_application_form][:applicant_email]
     date_of_birth = params[:job_application_form][:date_of_birth]
     @job_application = JobApplication.new(first_name, last_name, applicant_email, date_of_birth, @job_offer)
+    JobApplicationRepository.new.save(@job_application)
     @job_application.process
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'

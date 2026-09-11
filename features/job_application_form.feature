@@ -5,7 +5,7 @@ Feature: Job Application Form
     Background:
         Given only a "Web Programmer" offer exists in the offers list
         Given I access the offers list page
-    @wip
+
     Rule: First name, last name, email, and date of birth must be entered to apply to a job offer
         Scenario: Successfully complete the application form
             When I enter my first name, last name, email, and date of birth

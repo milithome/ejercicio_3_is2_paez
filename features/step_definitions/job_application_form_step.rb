@@ -14,15 +14,15 @@ When(/^I enter my first name, last name, email, and date of birth$/) do
   click_button('Apply')
 end
 
-Then(/^I should be able to submit my application to the job offer {string}$/) do |job_title|
+Then('I should be able to submit my application to the job offer {string}') do |job_title|
   expect(page).to have_content('Contact information sent.')
-  job_offer = JobOfferRepository.search_by_title(job_title)
+  job_offer = JobOfferRepository.new.search_by_title(job_title).first
 
-  application = JobApplicationRepository.new.find_by_email_and_offer('thevia@fi.uba.ar', job_offer)
+  application = JobApplicationRepository.new.find_by_email_and_job_offer('thevia@fi.uba.ar', job_offer)
   expect(application).not_to be_nil
   expect(application.job_offer.title).to eq(job_title)
   expect(application.first_name).to eq('Tomas')
   expect(application.last_name).to eq('Hevia')
   expect(application.applicant_email).to eq('thevia@fi.uba.ar')
-  expect(application.date_of_birth).to eq('2003-09-27')
+  expect(application.date_of_birth).to eq(Date.new(2003, 9, 27))
 end
