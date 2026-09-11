@@ -9,7 +9,7 @@ Feature: Job Application Form
     Rule: First name, last name, email, and date of birth must be entered to apply to a job offer
         Scenario: Successfully complete the application form
             When I enter my first name, last name, email, and date of birth
-            Then I should be able to submit my application
+            Then I should be able to submit my application to the job offer "Web Programmer"
 
     @wip
     Rule: The application form cannot be submitted if not all fields are filled in

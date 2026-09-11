@@ -14,11 +14,13 @@ When(/^I enter my first name, last name, email, and date of birth$/) do
   click_button('Apply')
 end
 
-Then(/^I should be able to submit my application$/) do
+Then(/^I should be able to submit my application to the job offer {string}$/) do |job_title|
   expect(page).to have_content('Contact information sent.')
+  job_offer = JobOfferRepository.search_by_title(job_title)
 
-  application = JobApplicationRepository.new.find_by_email('thevia@fi.uba.ar')
+  application = JobApplicationRepository.new.find_by_email_and_offer('thevia@fi.uba.ar', job_offer)
   expect(application).not_to be_nil
+  expect(application.job_offer.title).to eq(job_title)
   expect(application.first_name).to eq('Tomas')
   expect(application.last_name).to eq('Hevia')
   expect(application.applicant_email).to eq('thevia@fi.uba.ar')
