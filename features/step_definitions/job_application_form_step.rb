@@ -19,4 +19,8 @@ Then(/^I should be able to submit my application$/) do
 
   application = JobApplicationRepository.new.find_by_email('thevia@fi.uba.ar')
   expect(application).not_to be_nil
+  expect(application.first_name).to eq('Tomas')
+  expect(application.last_name).to eq('Hevia')
+  expect(application.applicant_email).to eq('thevia@fi.uba.ar')
+  expect(application.date_of_birth).to eq('2003-09-27')
 end

@@ -18,16 +18,26 @@ describe JobApplication do
   end
 
   describe 'create_for' do
+    let(:job_application) { described_class.new('Tomas', 'Hevia', 'applicant@test.com', '2003-09-27', job_offer) }
+
+    it 'should set first_name' do
+      expect(job_application.first_name).to eq('Tomas')
+    end
+
+    it 'should set last_name' do
+      expect(job_application.last_name).to eq('Hevia')
+    end
+
     it 'should set applicant_email' do
-      email = 'applicant@test.com'
-      ja = described_class.create_for(email, job_offer)
-      expect(ja.applicant_email).to eq(email)
+      expect(job_application.applicant_email).to eq('applicant@test.com')
+    end
+
+    it 'should set date_of_birth' do
+      expect(job_application.date_of_birth).to eq('2003-09-27')
     end
 
     it 'should set job_offer' do
-      offer = job_offer
-      ja = described_class.create_for('applicant@test.com', offer)
-      expect(ja.job_offer).to eq(offer)
+      expect(job_application.job_offer).to eq(job_offer)
     end
   end
 
