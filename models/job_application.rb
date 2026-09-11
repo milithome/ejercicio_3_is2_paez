@@ -1,7 +1,7 @@
 class JobApplication
   include ActiveModel::Validations
 
-  attr_accessor :first_name, :last_name, :applicant_email, :date_of_birth, :job_offer
+  attr_accessor :id, :first_name, :last_name, :applicant_email, :date_of_birth, :job_offer, :updated_on, :created_on
 
   validates :applicant_email, :job_offer, presence: true
 
@@ -11,6 +11,7 @@ class JobApplication
     @applicant_email = email
     @date_of_birth = date_of_birth
     @job_offer = offer
+    @id = nil
     validate!
   end
 

@@ -1,2 +1,33 @@
-class JobApplicationRepository
+class JobApplicationRepository < BaseRepository
+  self.table_name = :job_applications
+  self.model_class = 'JobApplication'
+
+  def find_by_email_and_job_offer(email, job_offer)
+    row = dataset.first(applicant_email: email, job_offer_id: job_offer.id)
+    load_object(row) if row
+  end
+
+  protected
+
+  def load_object(row)
+    job_application = JobApplication.new(
+      row[:first_name],
+      row[:last_name],
+      row[:applicant_email],
+      row[:date_of_birth],
+      JobOfferRepository.new.find(row[:job_offer_id])
+    )
+    job_application.id = row[:id]
+    job_application
+  end
+
+  def changeset(job_application)
+    {
+      first_name: job_application.first_name,
+      last_name: job_application.last_name,
+      applicant_email: job_application.applicant_email,
+      date_of_birth: job_application.date_of_birth,
+      job_offer_id: job_application.job_offer.id
+    }
+  end
 end
