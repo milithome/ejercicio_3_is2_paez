@@ -11,20 +11,22 @@ Feature: Job Application Form
             When I enter my first name, last name, email, and date of birth
             Then I should be able to submit my application to the job offer "Web Programmer"
 
-    @wip
     Rule: The application form cannot be submitted if not all fields are filled in
         Scenario: First name is not entered in the application form
             When I do not enter my first name in the application form
             Then I should see an error message indicating that the first name is required
 
+    @wip
         Scenario: Last name is not entered in the application form
             When I do not enter my last name in the application form
             Then I should see an error message indicating that the last name is required
 
+    @wip
         Scenario: Email is not entered in the application form
             When I do not enter my email in the application form
             Then I should see an error message indicating that the email is required
 
+    @wip
         Scenario: Date of birth is not entered in the application form
             When I do not enter my date of birth in the application form
             Then I should see an error message indicating that the date of birth is required

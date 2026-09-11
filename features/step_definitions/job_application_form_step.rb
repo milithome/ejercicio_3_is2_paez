@@ -48,3 +48,17 @@ end
 Then('I should see an error message indicating that I have already applied to this job offer') do
   expect(page).to have_content('You have already applied to this job offer.')
 end
+
+When(/^I do not enter my first name in the application form$/) do
+  click_link 'Apply'
+
+  fill_in('job_application_form[last_name]', with: 'Hevia')
+  fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
+  fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
+
+  click_button('Apply')
+end
+
+Then(/^I should see an error message indicating that the first name is required$/) do
+  expect(page).to have_content('You must enter a first name')
+end
