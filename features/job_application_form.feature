@@ -16,7 +16,6 @@ Feature: Job Application Form
             When I do not enter my first name in the application form
             Then I should see an error message indicating that the first name is required
 
-    @wip
         Scenario: Last name is not entered in the application form
             When I do not enter my last name in the application form
             Then I should see an error message indicating that the last name is required

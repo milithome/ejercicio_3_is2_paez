@@ -62,3 +62,17 @@ end
 Then(/^I should see an error message indicating that the first name is required$/) do
   expect(page).to have_content('You must enter a first name')
 end
+
+When(/^I do not enter my last name in the application form$/) do
+  click_link 'Apply'
+
+  fill_in('job_application_form[first_name]', with: 'Tomas')
+  fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
+  fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
+
+  click_button('Apply')
+end
+
+Then(/^I should see an error message indicating that the last name is required$/) do
+  expect(page).to have_content('You must enter a last name')
+end

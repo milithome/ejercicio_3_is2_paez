@@ -4,6 +4,7 @@ class JobApplication
   attr_accessor :id, :first_name, :last_name, :applicant_email, :date_of_birth, :job_offer, :updated_on, :created_on
 
   validates :first_name, presence: { message: 'You must enter a first name' }
+  validates :last_name, presence: { message: 'You must enter a last name' }
   validates :applicant_email, presence: { message: "can't be blank" }
   validates :job_offer, presence: true
 
@@ -17,8 +18,8 @@ class JobApplication
     validate!
   end
 
-  def self.create_for(email, offer, first_name: 'Aplicant')
-    JobApplication.new(first_name, nil, email, nil, offer)
+  def self.create_for(email, offer, first_name: 'Aplicant', last_name: 'LastName')
+    JobApplication.new(first_name, last_name, email, nil, offer)
   end
 
   def process
