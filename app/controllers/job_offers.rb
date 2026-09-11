@@ -27,7 +27,7 @@ JobVacancy::App.controllers :job_offers do
 
   get :apply, with: :offer_id do
     @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
-    @job_application = JobApplicationForm.new
+    @job_application_form = JobApplicationForm.new
     # TODO: validate the current user is the owner of the offer
     render 'job_offers/apply'
   end
@@ -39,21 +39,25 @@ JobVacancy::App.controllers :job_offers do
 
   post :apply, with: :offer_id do
     @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    first_name = params[:job_application_form][:first_name]
-    last_name = params[:job_application_form][:last_name]
-    applicant_email = params[:job_application_form][:applicant_email]
-    date_of_birth = params[:job_application_form][:date_of_birth]
 
+    applicant_email = params[:job_application_form][:applicant_email]
     if JobApplicationRepository.new.find_by_email_and_job_offer(applicant_email, @job_offer)
       flash[:error] = 'You have already applied to this job offer.'
       redirect "/job_offers/apply/#{@job_offer.id}"
     else
-      @job_application = JobApplication.new(first_name, last_name, applicant_email, date_of_birth, @job_offer)
-      JobApplicationRepository.new.save(@job_application)
-      @job_application.process
+      @job_application_form = JobApplicationForm.new(params[:job_application_form])
+      job_application = @job_application_form.to_job_application(@job_offer)
+      JobApplicationRepository.new.save(job_application)
+      job_application.process
       flash[:success] = 'Contact information sent.'
       redirect '/job_offers'
     end
+  rescue ActiveModel::ValidationError => e
+    @job_offer = JobOfferForm.from(@job_offer)
+    @job_application_form ||= JobApplicationForm.new(params[:job_application_form])
+    @errors = e.model.errors
+    flash.now[:error] = 'Please review the errors'
+    render 'job_offers/apply'
   end
 
   post :create do
