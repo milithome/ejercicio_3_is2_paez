@@ -1,12 +1,16 @@
 class JobApplication
+  MSG_CANT_BLANK = "can't be blank".freeze
+  MSG_INVALID_VALUE = "can't contain invalid characters".freeze
+
   include ActiveModel::Validations
 
   attr_accessor :id, :first_name, :last_name, :applicant_email, :date_of_birth, :job_offer, :updated_on, :created_on
 
-  validates :first_name, presence: { message: "can't be blank" }
-  validates :last_name, presence: { message: "can't be blank" }
-  validates :applicant_email, presence: { message: "can't be blank" }
-  validates :date_of_birth, presence: { message: "can't be blank" }
+  validates :first_name, presence: { message: MSG_CANT_BLANK }
+  validates :first_name, format: { with: /\A[a-zA-Z]+\z/, message: MSG_INVALID_VALUE, allow_blank: true }
+  validates :last_name, presence: { message: MSG_CANT_BLANK }
+  validates :applicant_email, presence: { message: MSG_CANT_BLANK }
+  validates :date_of_birth, presence: { message: MSG_CANT_BLANK }
   validates :job_offer, presence: true
 
   def initialize(first_name, last_name, email, date_of_birth, offer)

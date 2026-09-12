@@ -49,7 +49,7 @@ Then('I should see an error message indicating that I have already applied to th
   expect(page).to have_content('You have already applied to this job offer.')
 end
 
-When(/^I do not enter my first name in the application form$/) do
+When('I do not enter my first name in the application form') do
   click_link 'Apply'
 
   fill_in('job_application_form[first_name]', with: '')
@@ -60,11 +60,11 @@ When(/^I do not enter my first name in the application form$/) do
   click_button('Apply')
 end
 
-Then(/^I should see an error message indicating that the first name is required$/) do
+Then('I should see an error message indicating that the first name is required') do
   expect(page).to have_content("First name can't be blank")
 end
 
-When(/^I do not enter my last name in the application form$/) do
+When('I do not enter my last name in the application form') do
   click_link 'Apply'
 
   fill_in('job_application_form[first_name]', with: 'Tomas')
@@ -75,11 +75,11 @@ When(/^I do not enter my last name in the application form$/) do
   click_button('Apply')
 end
 
-Then(/^I should see an error message indicating that the last name is required$/) do
+Then('I should see an error message indicating that the last name is required') do
   expect(page).to have_content("Last name can't be blank")
 end
 
-When(/^I do not enter my email in the application form$/) do
+When('I do not enter my email in the application form') do
   click_link 'Apply'
 
   fill_in('job_application_form[first_name]', with: 'Tomas')
@@ -90,11 +90,11 @@ When(/^I do not enter my email in the application form$/) do
   click_button('Apply')
 end
 
-Then(/^I should see an error message indicating that the email is required$/) do
+Then('I should see an error message indicating that the email is required') do
   expect(page).to have_content("Applicant email can't be blank")
 end
 
-When(/^I do not enter my date of birth in the application form$/) do
+When('I do not enter my date of birth in the application form') do
   click_link 'Apply'
 
   fill_in('job_application_form[first_name]', with: 'Tomas')
@@ -105,6 +105,21 @@ When(/^I do not enter my date of birth in the application form$/) do
   click_button('Apply')
 end
 
-Then(/^I should see an error message indicating that the date of birth is required$/) do
+Then('I should see an error message indicating that the date of birth is required') do
   expect(page).to have_content("Date of birth can't be blank")
+end
+
+When('I enter an invalid first name in the application form') do
+  click_link 'Apply'
+
+  fill_in('job_application_form[first_name]', with: '_8#___1___')
+  fill_in('job_application_form[last_name]', with: 'Hevia')
+  fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
+  fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
+
+  click_button('Apply')
+end
+
+Then('I should see an error message indicating that the first name is invalid') do
+  expect(page).to have_content("First name can't contain invalid characters")
 end
