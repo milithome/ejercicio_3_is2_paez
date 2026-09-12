@@ -41,14 +41,10 @@ Feature: Job Application Form
         Scenario: An email in an invalid format is entered in the application form
             When I enter an invalid email in the application form
             Then I should see an error message indicating that the email is invalid
-        @wip
-        Scenario: An email in a valid format but with an invalid domain is entered in the application form
-            When I enter an email with an invalid domain in the application form
-            Then I should see an error message indicating that the email is invalid
-        @wip
+
         Scenario: A non-case-sensitive email is entered in the application form
             When I enter an email with uppercase and lowercase letters in the application form
-            Then I should be able to submit my application
+            Then I should be able to submit my application to the job offer "Web Programmer"
         @wip
         Scenario: An invalid date of birth is entered in the application form
             When I enter an invalid date of birth in the application form

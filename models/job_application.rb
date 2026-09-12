@@ -20,7 +20,7 @@ class JobApplication
   def initialize(first_name, last_name, email, date_of_birth, offer)
     @first_name = first_name
     @last_name = last_name
-    @applicant_email = email
+    @applicant_email = email&.downcase
     @date_of_birth = date_of_birth
     @job_offer = offer
     @id = nil

@@ -35,7 +35,7 @@ describe JobApplication do
     end
   end
 
-  describe 'create_for' do
+  describe 'new' do
     let(:job_application) { described_class.new('Tomas', 'Hevia', 'applicant@test.com', '2003-09-27', job_offer) }
 
     it 'should set first_name' do
@@ -47,6 +47,11 @@ describe JobApplication do
     end
 
     it 'should set applicant_email' do
+      expect(job_application.applicant_email).to eq('applicant@test.com')
+    end
+
+    it 'normalizes applicant_email to lowercase to support case-insensitive comparison' do
+      job_application = described_class.new('Tomas', 'Hevia', 'APPLICANT@TEST.COM', '2003-09-27', job_offer)
       expect(job_application.applicant_email).to eq('applicant@test.com')
     end
 
