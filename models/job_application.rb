@@ -6,6 +6,7 @@ class JobApplication
   validates :first_name, presence: { message: "can't be blank" }
   validates :last_name, presence: { message: "can't be blank" }
   validates :applicant_email, presence: { message: "can't be blank" }
+  validates :date_of_birth, presence: { message: "can't be blank" }
   validates :job_offer, presence: true
 
   def initialize(first_name, last_name, email, date_of_birth, offer)
@@ -18,8 +19,8 @@ class JobApplication
     validate!
   end
 
-  def self.create_for(email, offer, first_name: 'Aplicant', last_name: 'LastName')
-    JobApplication.new(first_name, last_name, email, nil, offer)
+  def self.create_for(email, offer, first_name: 'Aplicant', last_name: 'LastName', date_of_birth: '01/01/2000')
+    JobApplication.new(first_name, last_name, email, date_of_birth, offer)
   end
 
   def process

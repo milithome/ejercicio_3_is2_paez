@@ -24,7 +24,6 @@ Feature: Job Application Form
             When I do not enter my email in the application form
             Then I should see an error message indicating that the email is required
 
-    @wip
         Scenario: Date of birth is not entered in the application form
             When I do not enter my date of birth in the application form
             Then I should see an error message indicating that the date of birth is required

@@ -22,6 +22,12 @@ describe JobApplication do
       end
     end
 
+    it 'should be invalid when date of birth is blank' do
+      check_validation(:date_of_birth, "Date of birth can't be blank") do
+        described_class.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', nil, job_offer)
+      end
+    end
+
     xit 'should be invalid when offer is blank' do
       check_validation(:job_offer, "Job offer can't be blank") do
         described_class.create_for('applicant@test.com', nil)

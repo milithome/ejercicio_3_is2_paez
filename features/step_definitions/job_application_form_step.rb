@@ -52,6 +52,7 @@ end
 When(/^I do not enter my first name in the application form$/) do
   click_link 'Apply'
 
+  fill_in('job_application_form[first_name]', with: '')
   fill_in('job_application_form[last_name]', with: 'Hevia')
   fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
   fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
@@ -67,6 +68,7 @@ When(/^I do not enter my last name in the application form$/) do
   click_link 'Apply'
 
   fill_in('job_application_form[first_name]', with: 'Tomas')
+  fill_in('job_application_form[last_name]', with: '')
   fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
   fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
 
@@ -82,6 +84,7 @@ When(/^I do not enter my email in the application form$/) do
 
   fill_in('job_application_form[first_name]', with: 'Tomas')
   fill_in('job_application_form[last_name]', with: 'Hevia')
+  fill_in('job_application_form[applicant_email]', with: '')
   fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
 
   click_button('Apply')
@@ -89,4 +92,19 @@ end
 
 Then(/^I should see an error message indicating that the email is required$/) do
   expect(page).to have_content("Applicant email can't be blank")
+end
+
+When(/^I do not enter my date of birth in the application form$/) do
+  click_link 'Apply'
+
+  fill_in('job_application_form[first_name]', with: 'Tomas')
+  fill_in('job_application_form[last_name]', with: 'Hevia')
+  fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
+  fill_in('job_application_form[date_of_birth]', with: '')
+
+  click_button('Apply')
+end
+
+Then(/^I should see an error message indicating that the date of birth is required$/) do
+  expect(page).to have_content("Date of birth can't be blank")
 end
