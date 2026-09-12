@@ -42,7 +42,7 @@ Feature: Job Application Form
             When I enter an invalid email in the application form
             Then I should see an error message indicating that the email is invalid
 
-        Scenario: A non-case-sensitive email is entered in the application form
+        Scenario: An email with uppercase and lowercase letters is entered in the application form
             When I enter an email with uppercase and lowercase letters in the application form
             Then I should be able to submit my application to the job offer "Web Programmer"
         @wip

@@ -3,7 +3,7 @@ class JobApplicationRepository < BaseRepository
   self.model_class = 'JobApplication'
 
   def find_by_email_and_job_offer(email, job_offer)
-    row = dataset.first(applicant_email: email, job_offer_id: job_offer.id)
+    row = dataset.first(Sequel.function(:lower, :applicant_email) => email.downcase, job_offer_id: job_offer.id)
     row ? load_object(row) : nil
   end
 
@@ -25,7 +25,7 @@ class JobApplicationRepository < BaseRepository
     {
       first_name: job_application.first_name,
       last_name: job_application.last_name,
-      applicant_email: job_application.applicant_email,
+      applicant_email: job_application.applicant_email&.downcase,
       date_of_birth: job_application.date_of_birth,
       job_offer_id: job_application.job_offer.id
     }
