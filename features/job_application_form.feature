@@ -33,7 +33,7 @@ Feature: Job Application Form
         Scenario: An invalid first name is entered in the application form
             When I enter an invalid first name in the application form
             Then I should see an error message indicating that the first name is invalid
-        @wip        
+      
         Scenario: An invalid last name is entered in the application form
             When I enter an invalid last name in the application form
             Then I should see an error message indicating that the last name is invalid

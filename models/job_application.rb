@@ -9,6 +9,7 @@ class JobApplication
   validates :first_name, presence: { message: MSG_CANT_BLANK }
   validates :first_name, format: { with: /\A[a-zA-Z]+\z/, message: MSG_INVALID_VALUE, allow_blank: true }
   validates :last_name, presence: { message: MSG_CANT_BLANK }
+  validates :last_name, format: { with: /\A[a-zA-Z]+\z/, message: MSG_INVALID_VALUE, allow_blank: true }
   validates :applicant_email, presence: { message: MSG_CANT_BLANK }
   validates :date_of_birth, presence: { message: MSG_CANT_BLANK }
   validates :job_offer, presence: true
