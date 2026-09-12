@@ -2,6 +2,7 @@ class JobApplication
   MSG_CANT_BLANK = "can't be blank".freeze
   MSG_INVALID_VALUE = "can't contain invalid characters".freeze
   MSG_INVALID_EMAIL = 'is not a valid email address'.freeze
+  MSG_INVALID_DATE = 'is not a valid date'.freeze
 
   include ActiveModel::Validations
 
@@ -15,6 +16,7 @@ class JobApplication
   validates :applicant_email,
             format: { with: /\A[^@\s]+@[^@\s]+\.[^@\s]+\z/, message: MSG_INVALID_EMAIL, allow_blank: true }
   validates :date_of_birth, presence: { message: MSG_CANT_BLANK }
+  validate :date_of_birth_must_be_valid
   validates :job_offer, presence: true
 
   def initialize(first_name, last_name, email, date_of_birth, offer)
@@ -27,11 +29,22 @@ class JobApplication
     validate!
   end
 
-  def self.create_for(email, offer, first_name: 'Aplicant', last_name: 'LastName', date_of_birth: '01/01/2000')
+  def self.create_for(email, offer, first_name: 'Aplicant', last_name: 'LastName', date_of_birth: '2000-01-01')
     JobApplication.new(first_name, last_name, email, date_of_birth, offer)
   end
 
   def process
     JobVacancy::App.deliver(:notification, :contact_info_email, self)
+  end
+
+  private
+
+  def date_of_birth_must_be_valid
+    return if date_of_birth.blank?
+    return if date_of_birth.is_a?(Date)
+
+    Date.strptime(date_of_birth, '%Y-%m-%d')
+  rescue ArgumentError
+    errors.add(:date_of_birth, MSG_INVALID_DATE)
   end
 end

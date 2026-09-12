@@ -164,3 +164,18 @@ When('I enter an email with uppercase and lowercase letters in the application f
 
   click_button('Apply')
 end
+
+When('I enter an invalid date of birth in the application form') do
+  click_link 'Apply'
+
+  fill_in('job_application_form[first_name]', with: 'Tomas')
+  fill_in('job_application_form[last_name]', with: 'Hevia')
+  fill_in('job_application_form[applicant_email]', with: 'thevia@fi.uba.ar')
+  fill_in('job_application_form[date_of_birth]', with: '2444-13-11')
+
+  click_button('Apply')
+end
+
+Then('I should see an error message indicating that the date of birth is invalid') do
+  expect(page).to have_content('Date of birth is not a valid date')
+end
