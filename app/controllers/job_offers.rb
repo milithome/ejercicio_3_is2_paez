@@ -56,7 +56,6 @@ JobVacancy::App.controllers :job_offers do
     @job_offer = JobOfferForm.from(@job_offer)
     @job_application_form ||= JobApplicationForm.new(params[:job_application_form])
     @errors = e.model.errors
-    flash.now[:error] = 'Please review the errors'
     render 'job_offers/apply'
   end
 
