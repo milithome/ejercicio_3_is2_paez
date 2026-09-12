@@ -37,7 +37,7 @@ Feature: Job Application Form
         Scenario: An invalid last name is entered in the application form
             When I enter an invalid last name in the application form
             Then I should see an error message indicating that the last name is invalid
-        @wip
+
         Scenario: An email in an invalid format is entered in the application form
             When I enter an invalid email in the application form
             Then I should see an error message indicating that the email is invalid

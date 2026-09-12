@@ -1,6 +1,7 @@
 class JobApplication
   MSG_CANT_BLANK = "can't be blank".freeze
   MSG_INVALID_VALUE = "can't contain invalid characters".freeze
+  MSG_INVALID_EMAIL = 'is not a valid email address'.freeze
 
   include ActiveModel::Validations
 
@@ -11,6 +12,8 @@ class JobApplication
   validates :last_name, presence: { message: MSG_CANT_BLANK }
   validates :last_name, format: { with: /\A[a-zA-Z]+\z/, message: MSG_INVALID_VALUE, allow_blank: true }
   validates :applicant_email, presence: { message: MSG_CANT_BLANK }
+  validates :applicant_email,
+            format: { with: /\A[^@\s]+@[^@\s]+\.[^@\s]+\z/, message: MSG_INVALID_EMAIL, allow_blank: true }
   validates :date_of_birth, presence: { message: MSG_CANT_BLANK }
   validates :job_offer, presence: true
 

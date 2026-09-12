@@ -138,3 +138,18 @@ end
 Then('I should see an error message indicating that the last name is invalid') do
   expect(page).to have_content("Last name can't contain invalid characters")
 end
+
+When('I enter an invalid email in the application form') do
+  click_link 'Apply'
+
+  fill_in('job_application_form[first_name]', with: 'Tomas')
+  fill_in('job_application_form[last_name]', with: 'Hevia')
+  fill_in('job_application_form[applicant_email]', with: 'invalid-email')
+  fill_in('job_application_form[date_of_birth]', with: '2003-09-27')
+
+  click_button('Apply')
+end
+
+Then('I should see an error message indicating that the email is invalid') do
+  expect(page).to have_content('Applicant email is not a valid email address')
+end
