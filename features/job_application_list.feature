@@ -23,7 +23,6 @@ Feature: Job Application List
       Then I should see the applicant "Juan" "Perez" with email "juanperez@example.com" and date of birth "2003-09-27" in the list
       And I should see the applicant "Maria" "Gomez" with email "mariagomez@example.com" and date of birth "2003-10-27" in the list
 
-    @wip
     Scenario: If there are no applicants, I should see a message indicating there are no applicants
       Given I should see "Programmer Vacancy" in my offers list
       And there are no applicants for this job offer

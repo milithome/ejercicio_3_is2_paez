@@ -27,3 +27,10 @@ And(/^I have "([^"]*)" offer in my personal offers list$/) do |job_offer_title|
   fill_in('job_offer_form[title]', with: job_offer_title)
   click_button('Create')
 end
+
+And(/^there are no applicants for this job offer$/) do
+end
+
+Then(/^I should see a message indicating that there are no applicants for this job offer$/) do
+  expect(page).to have_content('There are no applicants for this job offer')
+end
