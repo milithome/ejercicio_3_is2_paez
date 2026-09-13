@@ -1,0 +1,26 @@
+<h1>Applicants for <%= @job_offer.title %></h1>
+
+<% if @error %>
+  <div class="alert alert-danger"><%= @error %></div>
+<% elsif @applications.empty? %>
+  <p>There are no applicants for this job offer</p>
+<% else %>
+  <table class="table table-bordered">
+    <tr>
+      <th>First name</th>
+      <th>Last name</th>
+      <th>Email</th>
+      <th>Date of birth</th>
+    </tr>
+    <% @applications.each do |app| %>
+      <tr>
+        <td><%= app.first_name %></td>
+        <td><%= app.last_name %></td>
+        <td><%= app.applicant_email %></td>
+        <td><%= app.date_of_birth %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>
+
+<%= link_to 'Back to My Offers', url_for(:job_offers, :my), :class => "btn btn-secondary" %>
