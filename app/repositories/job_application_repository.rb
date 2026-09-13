@@ -7,6 +7,11 @@ class JobApplicationRepository < BaseRepository
     row ? load_object(row) : nil
   end
 
+  def find_by_job_offer(job_offer)
+    rows = dataset.where(job_offer_id: job_offer.id).all
+    rows.map { |row| load_object(row) }
+  end
+
   protected
 
   def load_object(row)

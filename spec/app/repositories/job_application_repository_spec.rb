@@ -29,4 +29,12 @@ describe JobApplicationRepository do
     found = repository.find_by_email_and_job_offer('nobody@test.com', offer)
     expect(found).to be_nil
   end
+
+  it 'should find all applications for a given job offer' do
+    repository.save(JobApplication.new('Juan', 'Perez', 'juanperez@gmail.com', '2003-09-27', offer))
+    repository.save(job_application)
+    applications = repository.find_by_job_offer(offer)
+    expect(applications.length).to eq(2)
+    expect(applications.map(&:applicant_email)).to include('thevia@fi.uba.ar', 'juanperez@gmail.com')
+  end
 end
