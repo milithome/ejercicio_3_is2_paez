@@ -14,7 +14,7 @@ Feature: Job Application List
       Then I should see the applicant "Juan" "Perez" with email "juanperez@example.com" and date of birth "2003-09-27" in the list
 
   Rule: Applicant data must be displayed in the list
-    @wip
+
     Scenario: I can see applicant data in the list
       Given I should see "Programmer Vacancy" in my offers list
       And there is the applicant "Juan" "Perez", "juanperez@example.com", "2003-09-27" for "Programmer Vacancy"
