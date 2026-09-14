@@ -16,4 +16,3 @@ end
 Given(/^Today is "(.*?)"$/) do |_date|
   pending
 end
-

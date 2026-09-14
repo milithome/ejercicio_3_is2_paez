@@ -26,9 +26,15 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :apply, with: :offer_id do
-    @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
+    job_offer_repository = JobOfferRepository.new
+    job_application_repository = JobApplicationRepository.new
+    job_applications_manager = JobApplicationsManager.new(job_offer_repository, job_application_repository)
+    @job_offer = JobOfferForm.from(job_applications_manager.find_offer_for_apply(params[:offer_id]))
     @job_application_form = JobApplicationForm.new
     render 'job_offers/apply'
+  rescue Sequel::NoMatchingRow
+    flash[:error] = 'Job offer not found.'
+    redirect '/job_offers'
   end
 
   get :applicants, with: :offer_id do
