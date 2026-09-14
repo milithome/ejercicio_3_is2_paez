@@ -32,7 +32,6 @@ Feature: Job Application List
   Rule: I can only see applicants for my own job offers
     @wip
     Scenario: I cannot see the applicants of a job offer that is not mine
-      Given I am logged in as another job offerer
-      And there is a job offer created by another offerer with the title "Designer Vacancy"
+      Given there is a job offer created by another offerer with the title "Designer Vacancy"
       When I try to access the list of applicants for "Designer Vacancy"
       Then I should see a message indicating that I do not have permission to view the applicants for this job offer

@@ -34,3 +34,19 @@ end
 Then(/^I should see a message indicating that there are no applicants for this job offer$/) do
   expect(page).to have_content('There are no applicants for this job offer')
 end
+
+Given(/^there is a job offer created by another offerer with the title "([^"]*)"$/) do |job_offer_title|
+  UserRepository.new.save(User.new(name: 'Tomas', email: 'thevia@fi.uba.ar', password: '12345678'))
+  user = UserRepository.new.find_by_email('thevia@fi.uba.ar')
+  @repo_job_offers = JobOfferRepository.new
+  @repo_job_offers.save(JobOffer.new(title: job_offer_title, user_id: user.id))
+  @foreign_job_offer = @repo_job_offers.search_by_title(job_offer_title).first
+end
+
+When(/^I try to access the list of applicants for "([^"]*)"$/) do |_job_offer_title|
+  visit url_for(:job_offers, :applicants, offer_id: @foreign_job_offer.id)
+end
+
+Then(/^I should see a message indicating that I do not have permission to view the applicants for this job offer$/) do
+  expect(page).to have_content('You do not have permission to view the applicants for this job offer')
+end

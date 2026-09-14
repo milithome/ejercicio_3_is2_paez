@@ -9,6 +9,11 @@ class UserRepository < BaseRepository
 
   protected
 
+  def load_object(a_record)
+    User.new(id: a_record[:id], name: a_record[:name], email: a_record[:email],
+             crypted_password: a_record[:crypted_password])
+  end
+
   def changeset(user)
     {
       name: user.name,
