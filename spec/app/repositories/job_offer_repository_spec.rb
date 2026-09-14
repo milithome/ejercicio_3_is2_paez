@@ -41,5 +41,10 @@ describe JobOfferRepository do
       not_updated_offer = repository.find(today_offer.id)
       expect(not_updated_offer.is_active).to eq true
     end
+
+    it 'should raise JobOfferNotFoundError when trying to find a non-existent offer' do
+      offer_inexistent_id = 999
+      expect { repository.find(offer_inexistent_id) }.to raise_error(JobOfferNotFoundError)
+    end
   end
 end

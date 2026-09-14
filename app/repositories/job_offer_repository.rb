@@ -10,6 +10,12 @@ class JobOfferRepository < BaseRepository
     load_collection dataset.where(user_id: user.id)
   end
 
+  def find(id)
+    super(id)
+  rescue Sequel::NoMatchingRow
+    raise JobOfferNotFoundError
+  end
+
   def deactivate_old_offers
     all_active.each do |offer|
       if offer.old_offer?
