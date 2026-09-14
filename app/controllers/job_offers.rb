@@ -28,13 +28,17 @@ JobVacancy::App.controllers :job_offers do
   get :apply, with: :offer_id do
     @job_offer = JobOfferForm.from(JobOfferRepository.new.find(params[:offer_id]))
     @job_application_form = JobApplicationForm.new
-    # TODO: validate the current user is the owner of the offer
     render 'job_offers/apply'
   end
 
   get :applicants, with: :offer_id do
     @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    @applications = JobApplicationRepository.new.find_by_job_offer(@job_offer)
+    if current_user.nil? || @job_offer.user_id != current_user.id
+      @error = 'You do not have permission to view the applicants for this job offer'
+      @applications = []
+    else
+      @applications = JobApplicationRepository.new.find_by_job_offer(@job_offer)
+    end
     render 'job_offers/applicants'
   end
 

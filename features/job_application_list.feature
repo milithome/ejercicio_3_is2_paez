@@ -30,7 +30,7 @@ Feature: Job Application List
       Then I should see a message indicating that there are no applicants for this job offer
 
   Rule: I can only see applicants for my own job offers
-    @wip
+
     Scenario: I cannot see the applicants of a job offer that is not mine
       Given there is a job offer created by another offerer with the title "Designer Vacancy"
       When I try to access the list of applicants for "Designer Vacancy"
