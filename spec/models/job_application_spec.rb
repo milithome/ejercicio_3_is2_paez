@@ -22,6 +22,12 @@ describe JobApplication do
       end
     end
 
+    it 'should be invalid when email is not a valid email address' do
+      check_validation(:applicant_email, 'Applicant email is not a valid email address') do
+        described_class.new('Tomas', 'Hevia', 'invalid-email', '2003-09-27', job_offer)
+      end
+    end
+
     it 'should be invalid when date of birth is blank' do
       check_validation(:date_of_birth, "Date of birth can't be blank") do
         described_class.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', nil, job_offer)
