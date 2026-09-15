@@ -5,6 +5,11 @@ module JobVacancy
     register Padrino::Helpers
 
     enable :sessions
+    set :fixed_date, nil
+    set :date_provider, lambda {
+      fixed = JobVacancy::App.settings.fixed_date
+      fixed ? FixedDateProvider.new(fixed) : RealDateProvider.new
+    }
 
     Padrino.configure :development, :test do
       set :delivery_method, file: {

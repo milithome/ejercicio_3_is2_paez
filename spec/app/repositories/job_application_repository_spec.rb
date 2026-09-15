@@ -16,7 +16,7 @@ describe JobApplicationRepository do
     job_offer_repository.search_by_title('Web Programmer').first
   end
   let(:job_application) do
-    repository.save(JobApplication.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', '2003-09-27', offer))
+    repository.save(JobApplication.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', '2003-09-27', offer, '2026-09-15'))
     repository.find_by_email_and_job_offer('thevia@fi.uba.ar', offer)
   end
 
@@ -31,7 +31,7 @@ describe JobApplicationRepository do
   end
 
   it 'should find all applications for a given job offer' do
-    repository.save(JobApplication.new('Juan', 'Perez', 'juanperez@gmail.com', '2003-09-27', offer))
+    repository.save(JobApplication.new('Juan', 'Perez', 'juanperez@gmail.com', '2003-09-27', offer, '2026-09-15'))
     repository.save(job_application)
     applications = repository.find_by_job_offer(offer)
     expect(applications.length).to eq(2)

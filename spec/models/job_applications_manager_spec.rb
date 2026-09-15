@@ -1,11 +1,15 @@
 require 'spec_helper'
+require_relative '../../app/date_providers/fixed_date_provider'
 require_relative '../mocks/job_offer_repository_mock'
 require_relative '../mocks/job_application_repository_mock'
 
 describe JobApplicationsManager do
   let(:job_offer_repository) { JobOfferRepositoryMock.new }
   let(:job_application_repository) { JobApplicationRepositoryMock.new }
-  let(:job_application_manager) { described_class.new(job_offer_repository, job_application_repository) }
+  let(:job_application_manager) do
+    described_class.new(FixedDateProvider.new('2026-09-15'), job_offer_repository, job_application_repository,
+                        Notifier.new)
+  end
 
   describe '#find_offer_for_apply' do
     let(:user) { User.new(id: 1, name: 'Job Owner', email: 'owner@test.com', password: 'secret') }
@@ -55,7 +59,8 @@ describe JobApplicationsManager do
       job_offer_repository.save(job_offer)
       notifier = instance_double(Notifier)
       allow(notifier).to receive(:notify)
-      manager_with_notifier = described_class.new(job_offer_repository, job_application_repository, notifier)
+      manager_with_notifier = described_class.new(FixedDateProvider.new('2026-09-15'), job_offer_repository,
+                                                  job_application_repository, notifier)
       manager_with_notifier.apply_to_offer('Tomas', 'Hevia', 'applicant@test.com', '2003-09-27', 1)
     end
   end
@@ -70,7 +75,7 @@ describe JobApplicationsManager do
     end
 
     def create_applicant(first, last, email, date_of_birth, job_offer)
-      app = JobApplication.new(first, last, email, date_of_birth, job_offer)
+      app = JobApplication.new(first, last, email, date_of_birth, job_offer, '2026-09-15')
       job_application_repository.save(app)
       app
     end

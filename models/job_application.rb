@@ -19,13 +19,14 @@ class JobApplication
   validate :date_of_birth_must_be_valid
   validates :job_offer, presence: true
 
-  def initialize(first_name, last_name, email, date_of_birth, offer)
+  def initialize(first_name, last_name, email, date_of_birth, offer, date_today = nil)
     @first_name = first_name
     @last_name = last_name
     @applicant_email = email&.downcase
     @date_of_birth = date_of_birth
     @job_offer = offer
     @id = nil
+    @date_today = date_today
     validate!
   end
 

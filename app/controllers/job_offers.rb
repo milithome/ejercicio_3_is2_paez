@@ -26,7 +26,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :apply, with: :offer_id do
-    job_applications_manager = JobApplicationsManager.new
+    job_applications_manager = JobApplicationsManager.new(settings.date_provider)
     @job_offer = JobOfferForm.from(job_applications_manager.find_offer_for_apply(params[:offer_id]))
     @job_application_form = JobApplicationForm.new
     render 'job_offers/apply'
@@ -36,7 +36,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :applicants, with: :offer_id do
-    job_applications_manager = JobApplicationsManager.new
+    job_applications_manager = JobApplicationsManager.new(settings.date_provider)
     @job_offer = job_applications_manager.find_offer_for_apply(params[:offer_id])
     @applications = job_applications_manager.applicants_for_offer(params[:offer_id], current_user)
     render 'job_offers/applicants'
@@ -57,7 +57,7 @@ JobVacancy::App.controllers :job_offers do
 
   post :apply, with: :offer_id do
     form_params = params[:job_application_form]
-    @job_applications_manager = JobApplicationsManager.new
+    @job_applications_manager = JobApplicationsManager.new(settings.date_provider)
 
     @job_applications_manager.apply_to_offer(
       form_params[:first_name],

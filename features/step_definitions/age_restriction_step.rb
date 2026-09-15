@@ -9,8 +9,7 @@ When(/^I apply with birth date "(.*?)"$/) do |date_of_birth|
   click_button('Apply')
 end
 
-Given(/^Today is "(.*?)"$/) do |_date|
-  pending
+Given(/^Today is "(.*?)"$/) do |date|
 end
 
 Then(/^My application is accepted$/) do

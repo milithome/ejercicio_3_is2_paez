@@ -6,31 +6,31 @@ describe JobApplication do
   describe 'valid?' do
     it 'should be invalid if first name is blank' do
       check_validation(:first_name, "First name can't be blank") do
-        described_class.new(nil, 'Hevia', 'thevia@fi.uba.ar', '2003-09-27', job_offer)
+        described_class.new(nil, 'Hevia', 'thevia@fi.uba.ar', '2003-09-27', job_offer, '2026-09-15')
       end
     end
 
     it 'should be invalid if last name is blank' do
       check_validation(:last_name, "Last name can't be blank") do
-        described_class.new('Tomas', nil, 'thevia@fi.uba.ar', '2003-09-27', job_offer)
+        described_class.new('Tomas', nil, 'thevia@fi.uba.ar', '2003-09-27', job_offer, '2026-09-15')
       end
     end
 
     it 'should be invalid when email is blank' do
       check_validation(:applicant_email, "Applicant email can't be blank") do
-        described_class.new('Tomas', 'Hevia', nil, '2003-09-27', job_offer)
+        described_class.new('Tomas', 'Hevia', nil, '2003-09-27', job_offer, '2026-09-15')
       end
     end
 
     it 'should be invalid when email is not a valid email address' do
       check_validation(:applicant_email, 'Applicant email is not a valid email address') do
-        described_class.new('Tomas', 'Hevia', 'invalid-email', '2003-09-27', job_offer)
+        described_class.new('Tomas', 'Hevia', 'invalid-email', '2003-09-27', job_offer, '2026-09-15')
       end
     end
 
     it 'should be invalid when date of birth is blank' do
       check_validation(:date_of_birth, "Date of birth can't be blank") do
-        described_class.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', nil, job_offer)
+        described_class.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', nil, job_offer, '2026-09-15')
       end
     end
 
@@ -42,7 +42,9 @@ describe JobApplication do
   end
 
   describe 'new' do
-    let(:job_application) { described_class.new('Tomas', 'Hevia', 'applicant@test.com', '2003-09-27', job_offer) }
+    let(:job_application) do
+      described_class.new('Tomas', 'Hevia', 'applicant@test.com', '2003-09-27', job_offer, '2026-09-15')
+    end
 
     it 'should set first_name' do
       expect(job_application.first_name).to eq('Tomas')
@@ -57,7 +59,8 @@ describe JobApplication do
     end
 
     it 'normalizes applicant_email to lowercase to support case-insensitive comparison' do
-      job_application = described_class.new('Tomas', 'Hevia', 'APPLICANT@TEST.COM', '2003-09-27', job_offer)
+      job_application = described_class.new('Tomas', 'Hevia', 'APPLICANT@TEST.COM', '2003-09-27', job_offer,
+                                            '2026-09-15')
       expect(job_application.applicant_email).to eq('applicant@test.com')
     end
 
