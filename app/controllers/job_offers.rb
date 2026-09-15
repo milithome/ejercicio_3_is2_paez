@@ -26,9 +26,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :apply, with: :offer_id do
-    job_offer_repository = JobOfferRepository.new
-    job_application_repository = JobApplicationRepository.new
-    job_applications_manager = JobApplicationsManager.new(job_offer_repository, job_application_repository)
+    job_applications_manager = JobApplicationsManager.new
     @job_offer = JobOfferForm.from(job_applications_manager.find_offer_for_apply(params[:offer_id]))
     @job_application_form = JobApplicationForm.new
     render 'job_offers/apply'
@@ -54,23 +52,27 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :apply, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
+    form_params = params[:job_application_form]
+    @job_applications_manager = JobApplicationsManager.new
 
-    applicant_email = params[:job_application_form][:applicant_email]
-    if JobApplicationRepository.new.find_by_email_and_job_offer(applicant_email, @job_offer)
-      flash[:error] = 'You have already applied to this job offer.'
-      redirect "/job_offers/apply/#{@job_offer.id}"
-    else
-      @job_application_form = JobApplicationForm.new(params[:job_application_form])
-      job_application = @job_application_form.to_job_application(@job_offer)
-      JobApplicationRepository.new.save(job_application)
-      job_application.process
-      flash[:success] = 'Contact information sent.'
-      redirect '/job_offers'
-    end
+    job_application = @job_applications_manager.apply_to_offer(
+      form_params[:first_name],
+      form_params[:last_name],
+      form_params[:applicant_email],
+      form_params[:date_of_birth],
+      params[:offer_id]
+    )
+    job_application.process
+    flash[:success] = 'Contact information sent.'
+    redirect '/job_offers'
+
+  rescue AlreadyAppliedToTheOffer => e
+    flash[:error] = e.message
+    redirect "/job_offers/apply/#{params[:offer_id]}"
+
   rescue ActiveModel::ValidationError => e
-    @job_offer = JobOfferForm.from(@job_offer)
-    @job_application_form ||= JobApplicationForm.new(params[:job_application_form])
+    @job_offer = JobOfferForm.from(@job_applications_manager.find_offer_for_apply(params[:offer_id]))
+    @job_application_form = JobApplicationForm.new
     @errors = e.model.errors
     render 'job_offers/apply'
   end

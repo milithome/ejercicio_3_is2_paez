@@ -1,10 +1,21 @@
 class JobApplicationsManager
-  def initialize(job_offer_repository, job_application_repository)
+  def initialize(job_offer_repository = JobOfferRepository.new,
+                 job_application_repository = JobApplicationRepository.new)
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
   end
 
   def find_offer_for_apply(offer_id)
     @job_offer_repository.find(offer_id)
+  end
+
+  def apply_to_offer(first_name, last_name, applicant_email, date_of_birth, offer_id)
+    job_offer = @job_offer_repository.find(offer_id)
+    raise AlreadyAppliedToTheOffer if @job_application_repository.find_by_email_and_job_offer(applicant_email,
+                                                                                              job_offer)
+
+    job_application = JobApplication.new(first_name, last_name, applicant_email, date_of_birth, job_offer)
+    @job_application_repository.save(job_application)
+    job_application
   end
 end

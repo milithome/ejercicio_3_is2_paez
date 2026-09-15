@@ -8,19 +8,37 @@ describe JobApplicationsManager do
   let(:job_application_manager) { described_class.new(job_offer_repository, job_application_repository) }
 
   describe '#find_offer_for_apply' do
-    let(:offer_id) { 1 }
+    let(:user) { User.new(id: 1, name: 'Job Owner', email: 'owner@test.com', password: 'secret') }
     let(:job_offer) do
-      JobOffer.new(id: offer_id, title: 'Software Engineer', location: 'Remote', description: 'Job description',
-                   is_active: true, user_id: 1)
+      offer = JobOffer.new(id: 1, title: 'Software Engineer', location: 'Remote', description: 'Job description',
+                           is_active: true, user_id: user.id)
+      offer.owner = user
+      offer
     end
 
     it 'returns the job offer when found' do
       job_offer_repository.save(job_offer)
 
-      result = job_application_manager.find_offer_for_apply(offer_id)
+      job_offer_result = job_application_manager.find_offer_for_apply(1)
 
-      expect(result.id).to eq(job_offer.id)
-      expect(result.title).to eq(job_offer.title)
+      expect(job_offer_result.id).to eq(job_offer.id)
+      expect(job_offer_result.title).to eq(job_offer.title)
+    end
+
+    it 'should apply to the offer correctly' do
+      job_offer_repository.save(job_offer)
+      job_application_result = job_application_manager.apply_to_offer('Tomas', 'Hevia', 'applicant@test.com',
+                                                                      '2003-09-27', 1)
+      expect(job_application_result.applicant_email).to eq('applicant@test.com')
+      expect(job_application_result.job_offer.id).to eq(1)
+    end
+
+    it 'should raise AlreadyAppliedToTheOffer if the applicant already applied for this offer' do
+      job_offer_repository.save(job_offer)
+      job_application_manager.apply_to_offer('Milagros', 'Thome', 'applicant@test.com', '2003-09-22', 1)
+      expect do
+        job_application_manager.apply_to_offer('Tomas', 'Hevia', 'applicant@test.com', '2003-09-27', 1)
+      end.to raise_error(AlreadyAppliedToTheOffer)
     end
   end
 end
