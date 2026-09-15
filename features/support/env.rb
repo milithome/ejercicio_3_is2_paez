@@ -2,6 +2,7 @@ require File.expand_path("#{File.dirname(__FILE__)}/../../config/boot")
 
 require 'capybara/cucumber'
 require 'rspec/expectations'
+require 'rack/test'
 
 require 'simplecov'
 
@@ -35,3 +36,8 @@ end
 
 # Capybara.default_driver = :selenium
 Capybara.app = JobVacancy::App.tap { |app| }
+
+World(Rack::Test::Methods) # <- agregar después de Capybara.app
+def app
+  JobVacancy::App
+end

@@ -10,6 +10,7 @@ When(/^I apply with birth date "(.*?)"$/) do |date_of_birth|
 end
 
 Given(/^Today is "(.*?)"$/) do |date|
+  JobVacancy::App.set :fixed_date, Date.parse(date)
 end
 
 Then(/^My application is accepted$/) do
