@@ -29,7 +29,7 @@ group :development, :test do
   gem 'capybara'
   gem 'cucumber'
   # gem 'nokogiri', '1.8' actualizamos la versión de nokogiri por problemas en el pipeline de gitlab.
-  gem 'nokogiri', '1.13'
+  gem 'nokogiri', '~> 1.13.0'
   gem 'rack-test', require: 'rack/test'
   gem 'rspec'
   gem 'rspec_junit_formatter'
