@@ -1,4 +1,5 @@
-When(/^I click the "View applicants" button on the "([^"]*)" offer$/) do |job_offer|
+When(/^I see the applicants list for "([^"]*)"$/) do |job_offer|
+  @job_offer_title = job_offer
   row = find('tr', text: job_offer)
   within(row) do
     click_link 'View applicants'
