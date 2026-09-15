@@ -9,10 +9,14 @@ When(/^I apply with birth date "(.*?)"$/) do |date_of_birth|
   click_button('Apply')
 end
 
-Then(/^I should see an error message indicating that I must be of legal age to apply to this job offer$/) do
-  expect(page).to have_content('You must be of legal age to apply to this job offer.')
-end
-
 Given(/^Today is "(.*?)"$/) do |_date|
   pending
+end
+
+Then(/^My application is accepted$/) do
+  expect(page).to have_content('Contact information sent.')
+end
+
+Then(/^My application is rejected$/) do
+  expect(page).to have_content('You must be of legal age to apply to this job offer.')
 end
