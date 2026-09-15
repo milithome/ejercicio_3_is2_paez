@@ -36,11 +36,16 @@ class JobApplication
   private
 
   def date_of_birth_must_be_valid
-    return if date_of_birth.blank?
-    return if date_of_birth.is_a?(Date)
-
-    Date.strptime(date_of_birth, '%Y-%m-%d')
-  rescue ArgumentError
+    return if date_of_birth.blank? || date_of_birth.is_a?(Date)
+    return if valid_date_of_birth?
     errors.add(:date_of_birth, MSG_INVALID_DATE)
+  end
+
+  def valid_date_of_birth?
+    return false unless date_of_birth.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+    Date.strptime(date_of_birth, '%Y-%m-%d')
+    true
+  rescue ArgumentError
+    false
   end
 end
