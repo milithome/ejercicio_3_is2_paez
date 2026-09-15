@@ -31,7 +31,6 @@ Given('I have already submitted my application for this job offer') do
   job_offer = JobOfferRepository.new.search_by_title('Web Programmer').first
   application = JobApplication.new('Tomas', 'Hevia', 'thevia@fi.uba.ar', Date.new(2003, 9, 27), job_offer)
   JobApplicationRepository.new.save(application)
-  application.process
 end
 
 When('I try to submit a new application using the same email') do

@@ -55,14 +55,13 @@ JobVacancy::App.controllers :job_offers do
     form_params = params[:job_application_form]
     @job_applications_manager = JobApplicationsManager.new
 
-    job_application = @job_applications_manager.apply_to_offer(
+    @job_applications_manager.apply_to_offer(
       form_params[:first_name],
       form_params[:last_name],
       form_params[:applicant_email],
       form_params[:date_of_birth],
       params[:offer_id]
     )
-    job_application.process
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'
 

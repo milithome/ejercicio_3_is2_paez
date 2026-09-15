@@ -33,10 +33,6 @@ class JobApplication
     JobApplication.new(first_name, last_name, email, date_of_birth, offer)
   end
 
-  def process
-    JobVacancy::App.deliver(:notification, :contact_info_email, self)
-  end
-
   private
 
   def date_of_birth_must_be_valid

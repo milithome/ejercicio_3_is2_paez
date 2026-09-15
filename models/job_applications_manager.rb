@@ -1,8 +1,10 @@
 class JobApplicationsManager
   def initialize(job_offer_repository = JobOfferRepository.new,
-                 job_application_repository = JobApplicationRepository.new)
+                 job_application_repository = JobApplicationRepository.new,
+                 notifier = Notifier.new)
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
+    @notifier = notifier
   end
 
   def find_offer_for_apply(offer_id)
@@ -16,6 +18,7 @@ class JobApplicationsManager
 
     job_application = JobApplication.new(first_name, last_name, applicant_email, date_of_birth, job_offer)
     @job_application_repository.save(job_application)
+    @notifier.notify(job_application)
     job_application
   end
 end
