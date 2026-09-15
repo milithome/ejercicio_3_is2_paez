@@ -1,3 +1,5 @@
+require_relative '../app/mailers/notifier'
+
 class JobApplicationsManager
   def initialize(job_offer_repository = JobOfferRepository.new,
                  job_application_repository = JobApplicationRepository.new,
@@ -20,5 +22,12 @@ class JobApplicationsManager
     @job_application_repository.save(job_application)
     @notifier.notify(job_application)
     job_application
+  end
+
+  def applicants_for_offer(offer_id, current_user)
+    job_offer = @job_offer_repository.find(offer_id)
+    raise NotAuthorizedError if current_user.nil? || current_user.id != job_offer.user_id
+
+    @job_application_repository.find_by_job_offer(job_offer)
   end
 end

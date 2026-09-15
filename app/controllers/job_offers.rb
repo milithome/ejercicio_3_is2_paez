@@ -36,14 +36,18 @@ JobVacancy::App.controllers :job_offers do
   end
 
   get :applicants, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    if current_user.nil? || @job_offer.user_id != current_user.id
-      @error = 'You do not have permission to view the applicants for this job offer'
-      @applications = []
-    else
-      @applications = JobApplicationRepository.new.find_by_job_offer(@job_offer)
-    end
+    job_applications_manager = JobApplicationsManager.new
+    @job_offer = job_applications_manager.find_offer_for_apply(params[:offer_id])
+    @applications = job_applications_manager.applicants_for_offer(params[:offer_id], current_user)
     render 'job_offers/applicants'
+  rescue NotAuthorizedError => e
+    @job_offer = job_applications_manager.find_offer_for_apply(params[:offer_id])
+    @error = e.message
+    @applications = []
+    render 'job_offers/applicants'
+  rescue JobOfferNotFoundError => e
+    flash[:error] = e.message
+    redirect '/job_offers'
   end
 
   post :search do

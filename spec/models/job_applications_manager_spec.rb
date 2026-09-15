@@ -6,15 +6,16 @@ describe JobApplicationsManager do
   let(:job_offer_repository) { JobOfferRepositoryMock.new }
   let(:job_application_repository) { JobApplicationRepositoryMock.new }
   let(:job_application_manager) { described_class.new(job_offer_repository, job_application_repository) }
-  let(:user) { User.new(id: 1, name: 'Job Owner', email: 'owner@test.com', password: 'secret') }
-  let(:job_offer) do
-    offer = JobOffer.new(id: 1, title: 'Software Engineer', location: 'Remote', description: 'Job description',
-                         is_active: true, user_id: user.id)
-    offer.owner = user
-    offer
-  end
 
   describe '#find_offer_for_apply' do
+    let(:user) { User.new(id: 1, name: 'Job Owner', email: 'owner@test.com', password: 'secret') }
+    let(:job_offer) do
+      offer = JobOffer.new(id: 1, title: 'Software Engineer', location: 'Remote', description: 'Job description',
+                           is_active: true, user_id: user.id)
+      offer.owner = user
+      offer
+    end
+
     it 'returns the job offer when found' do
       job_offer_repository.save(job_offer)
 
@@ -26,6 +27,14 @@ describe JobApplicationsManager do
   end
 
   describe '#apply_to_offer' do
+    let(:user) { User.new(id: 1, name: 'Job Owner', email: 'owner@test.com', password: 'secret') }
+    let(:job_offer) do
+      offer = JobOffer.new(id: 1, title: 'Software Engineer', location: 'Remote', description: 'Job description',
+                           is_active: true, user_id: user.id)
+      offer.owner = user
+      offer
+    end
+
     it 'should apply to the offer correctly' do
       job_offer_repository.save(job_offer)
       job_application_result = job_application_manager.apply_to_offer('Tomas', 'Hevia', 'applicant@test.com',
@@ -48,6 +57,55 @@ describe JobApplicationsManager do
       allow(notifier).to receive(:notify)
       manager_with_notifier = described_class.new(job_offer_repository, job_application_repository, notifier)
       manager_with_notifier.apply_to_offer('Tomas', 'Hevia', 'applicant@test.com', '2003-09-27', 1)
+    end
+  end
+
+  describe '#applicants_for_offer' do
+    let(:owner) { User.new(id: 10, name: 'Owner', email: 'owner@test.com', password: 'secret') }
+    let(:offer) do
+      o = JobOffer.new(id: 1, title: 'Programmer Vacancy', location: 'Remote', description: 'Desc',
+                       is_active: true, user_id: owner.id)
+      o.owner = owner
+      o
+    end
+
+    def create_applicant(first, last, email, date_of_birth, job_offer)
+      app = JobApplication.new(first, last, email, date_of_birth, job_offer)
+      job_application_repository.save(app)
+      app
+    end
+
+    before(:each) do
+      job_offer_repository.save(offer)
+    end
+
+    it 'returns applicants for the owner' do
+      create_applicant('Juan', 'Perez', 'juanperez@example.com', '2003-09-27', offer)
+      create_applicant('Maria', 'Gomez', 'mariagomez@example.com', '2003-10-27', offer)
+      result = job_application_manager.applicants_for_offer(offer.id, owner)
+      expect(result.map(&:applicant_email)).to contain_exactly('juanperez@example.com', 'mariagomez@example.com')
+      expect(result.map(&:first_name)).to contain_exactly('Juan', 'Maria')
+    end
+
+    it 'raises NotAuthorizedError if the user is not the owner of the offer' do
+      other_user = User.new(id: 20, name: 'Other User', email: 'other_user@test.com', password: 'secret')
+      expect do
+        job_application_manager.applicants_for_offer(offer.id, other_user)
+      end.to raise_error(NotAuthorizedError)
+    end
+
+    it 'raises JobOfferNotFoundError if the offer does not exist' do
+      expect do
+        job_application_manager.applicants_for_offer(999, owner)
+      end.to raise_error(JobOfferNotFoundError)
+    end
+
+    it 'does not leak applicants from other offers' do
+      other_user = User.new(id: 20, name: 'Other User', email: 'other_user@test.com', password: 'secret')
+      foreign_offer = JobOffer.new(id: 2, title: 'Foreign Offer', user_id: other_user.id)
+      create_applicant('Juan', 'Perez', 'juanperez@example.com', '2003-09-27', foreign_offer)
+      result = job_application_manager.applicants_for_offer(offer.id, owner)
+      expect(result).to be_empty
     end
   end
 end

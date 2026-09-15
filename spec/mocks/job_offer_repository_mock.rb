@@ -8,6 +8,6 @@ class JobOfferRepositoryMock
   end
 
   def find(offer_id)
-    @offers.find { |offer| offer.id == offer_id } || raise(Sequel::NoMatchingRow)
+    @offers.find { |offer| offer.id == offer_id } || raise(JobOfferNotFoundError)
   end
 end
