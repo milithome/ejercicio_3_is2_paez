@@ -9,7 +9,7 @@ end
 And(/^there is the applicant "([^"]*)" "([^"]*)", "([^"]*)", "([^"]*)" for "([^"]*)"$/) do
 |first_name, last_name, email, date_of_birth, job_offer_title|
   job_offer = JobOfferRepository.new.search_by_title(job_offer_title).first
-  application = JobApplication.new(first_name, last_name, email, date_of_birth, job_offer)
+  application = JobApplication.new(first_name, last_name, email, Date.parse(date_of_birth), job_offer)
   JobApplicationRepository.new.save(application)
 end
 

@@ -11,7 +11,7 @@ Feature: Application by Adults Only
     Scenario: AR1 - Can apply if applicant is at least 18 years old
       When I apply with birth date "1970-01-01"
       Then My application is accepted
-    @wip
+    
     Scenario: AR2 - Cannot apply if applicant is less than 18 years old
       When I apply with birth date "2015-01-01"
       Then My application is rejected
