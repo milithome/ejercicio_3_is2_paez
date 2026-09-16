@@ -29,7 +29,6 @@ group :development, :test do
   gem 'capybara'
   gem 'cucumber'
   gem 'nokogiri', '1.8'
-  # gem 'nokogiri', '~> 1.13.0'
   gem 'rack-test', require: 'rack/test'
   gem 'rspec'
   gem 'rspec_junit_formatter'

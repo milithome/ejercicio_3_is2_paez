@@ -9,7 +9,7 @@ class JobApplicationRepositoryMock
 
   def find_by_email_and_job_offer(email, job_offer)
     @applications.each do |application|
-      return application if application.applicant_email == email && (application.job_offer.id == job_offer.id)
+      return application if application.applicant_data.email == email && (application.job_offer.id == job_offer.id)
     end
     nil
   end

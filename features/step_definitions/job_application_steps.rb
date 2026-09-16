@@ -28,10 +28,10 @@ Then('I should be able to submit my application to the job offer {string}') do |
   application = JobApplicationRepository.new.find_by_email_and_job_offer('thevia@fi.uba.ar', job_offer)
   expect(application).not_to be_nil
   expect(application.job_offer.title).to eq(job_title)
-  expect(application.first_name).to eq('Tomas')
-  expect(application.last_name).to eq('Hevia')
-  expect(application.applicant_email).to eq('thevia@fi.uba.ar')
-  expect(application.date_of_birth).to eq(Date.new(2003, 9, 27))
+  expect(application.applicant_data.first_name).to eq('Tomas')
+  expect(application.applicant_data.last_name).to eq('Hevia')
+  expect(application.applicant_data.email).to eq('thevia@fi.uba.ar')
+  expect(application.applicant_data.date_of_birth).to eq(Date.new(2003, 9, 27))
 end
 
 Then(/^I should receive a mail with offerer info in the email "([^"]*)"$/) do |email|
@@ -68,7 +68,7 @@ Then('I should see an error message indicating that the {string} is required') d
   when 'last_name'
     expect(page).to have_content("Last name can't be blank")
   when 'email'
-    expect(page).to have_content("Applicant email can't be blank")
+    expect(page).to have_content("Email can't be blank")
   when 'date_of_birth'
     expect(page).to have_content("Date of birth can't be blank")
   else
@@ -104,7 +104,7 @@ When('I apply with email {string}') do |email|
 end
 
 Then('I should see an error message indicating that the email is invalid') do
-  expect(page).to have_content('Applicant email is not a valid email address')
+  expect(page).to have_content('Email is not a valid email address')
 end
 
 When('I apply with {string} on date of birth field') do |date|

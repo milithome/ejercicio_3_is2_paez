@@ -69,7 +69,7 @@ JobVacancy::App.controllers :job_offers do
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'
 
-  rescue AlreadyAppliedToTheOffer => e
+  rescue AlreadyAppliedToTheOffer, InvalidDateOfBirthError => e
     flash[:error] = e.message
     redirect "/job_offers/apply/#{params[:offer_id]}"
 

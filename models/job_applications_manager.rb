@@ -19,8 +19,8 @@ class JobApplicationsManager
     raise AlreadyAppliedToTheOffer if @job_application_repository.find_by_email_and_job_offer(applicant_email,
                                                                                               job_offer)
 
-    job_application = JobApplication.new(first_name, last_name, applicant_email, date_of_birth, job_offer,
-                                         @date_provider.today)
+    applicant_data = ApplicantData.new(first_name, last_name, applicant_email, date_of_birth)
+    job_application = JobApplication.new(applicant_data, job_offer, @date_provider.today)
     @job_application_repository.save(job_application)
     @notifier.notify(job_application)
     job_application

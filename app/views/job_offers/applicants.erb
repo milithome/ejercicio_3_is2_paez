@@ -14,10 +14,10 @@
     </tr>
     <% @applications.each do |app| %>
       <tr>
-        <td><%= app.first_name %></td>
-        <td><%= app.last_name %></td>
-        <td><%= app.applicant_email %></td>
-        <td><%= app.date_of_birth %></td>
+        <td><%= app.applicant_data.first_name%></td>
+        <td><%= app.applicant_data.last_name %></td>
+        <td><%= app.applicant_data.email %></td>
+        <td><%= app.applicant_data.date_of_birth %></td>
       </tr>
     <% end %>
   </table>
