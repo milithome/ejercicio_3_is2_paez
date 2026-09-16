@@ -3,11 +3,6 @@ JobVacancy::App.helpers do
 
   def current_user
     @current_user ||= UserRepository.new.find(session[:current_user])
-    return nil if @current_user.nil?
-
-    @current_user
-  rescue Sequel::NoMatchingRow
-    nil
   end
 
   def sign_in(user)
