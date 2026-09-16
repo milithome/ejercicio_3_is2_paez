@@ -22,3 +22,9 @@ Feature: Job Offers CRUD
     When I delete it
     Then I should see a offer deleted confirmation message
     And I should not see "Programmer vacancy!!!" in my offers list
+
+  Scenario: Can not delete offer if there are active applicants
+    Given I have "Programmer vacancy" offer in my offers list
+    And there is the applicant "Juan" "Perez", "juanperez@example.com", "2003-09-27" for "Programmer vacancy"
+    When I delete it
+    Then I should see an error message indicating that there are active applicants on this offer

@@ -69,3 +69,7 @@ end
 And(/^I delete it$/) do
   click_button('Delete')
 end
+
+Then(/^I should see an error message indicating that there are active applicants on this offer$/) do
+  expect(page).to have_content('You can not delete the offer while there are active applicants.')
+end

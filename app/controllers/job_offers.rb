@@ -123,11 +123,12 @@ JobVacancy::App.controllers :job_offers do
 
   delete :destroy do
     @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    if JobOfferRepository.new.destroy(@job_offer)
-      flash[:success] = 'Offer deleted'
+    if JobApplicationRepository.new.find_by_job_offer(@job_offer).any?
+      flash[:error] = 'You can not delete the offer while there are active applicants.'
     else
-      flash.now[:error] = 'Title is mandatory'
+      JobOfferRepository.new.destroy(@job_offer)
+      flash[:success] = 'Offer deleted'
     end
-    redirect 'job_offers/my'
+    redirect '/job_offers/my'
   end
 end
